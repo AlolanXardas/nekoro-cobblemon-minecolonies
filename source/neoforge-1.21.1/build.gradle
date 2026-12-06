@@ -1,0 +1,49 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.gradle.userdev' version '7.1.21'
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+sourceSets.main {
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation "net.neoforged:neoforge:${neo_version}"
+    // the mods this one changes, compile time only (copies of the pack 37 jars)
+    compileOnly files('libs/Cobblemon-neoforge-1.8.4+1.21.1.jar', 'libs/kotlin-stdlib-2.2.20.jar',
+            'libs/minecolonies-1.1.1420-1.21.1.jar', 'libs/structurize-1.0.840-1.21.1.jar',
+            'libs/blockui-1.0.209-1.21.1.jar', 'libs/domum-ornamentum-1.0.237-snapshot-main.jar')
+}
+
+processResources {
+    inputs.property 'version', version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: version
+    }
+}
+
+jar {
+    archiveFileName = "Nekoro-CMC-${project.mod_version}-NeoForge-${project.mc_version}.jar"
+    from('../../LICENSE')
+    manifest {
+        attributes([
+            'Specification-Title'   : project.mod_id,
+            'Specification-Vendor'  : 'Alolan Xardas',
+            'Specification-Version' : '1',
+            'Implementation-Title'  : project.name,
+            'Implementation-Version': project.mod_version,
+            'Implementation-Vendor' : 'Alolan Xardas'
+        ])
+    }
+}

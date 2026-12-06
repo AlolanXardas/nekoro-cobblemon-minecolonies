@@ -1,0 +1,46 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+    modId = "nekorocobblemonminecolonies"
+    version = "${version}"
+    displayName = "Nekoro Cobblemon MineColonies"
+    logoFile = "assets/nekorocobblemonminecolonies/icon.png"
+    logoBlur = false
+    authors = "Alolan Xardas"
+    description = '''
+MineColonies herders that keep, breed and butcher Pokemon.
+'''
+
+[[dependencies.nekorocobblemonminecolonies]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "[21.1,)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.nekorocobblemonminecolonies]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[1.21.1,1.22)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.nekorocobblemonminecolonies]]
+    modId = "minecolonies"
+    type = "required"
+    versionRange = "[1.1,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.nekorocobblemonminecolonies]]
+    modId = "cobblemon"
+    type = "required"
+    versionRange = "[1.6,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[mixins]]
+    config = "nekorocobblemonminecolonies.mixins.json"
+
