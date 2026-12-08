@@ -10,7 +10,7 @@ import com.google.gson.JsonObject;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.loading.FMLPaths;
 
-/** config/Nekoro/cobblemon_minecolonies.json */
+/** config/Nekoro/CobblemonMineColonies/herders.json */
 public final class CmcConfig {
     private static volatile CmcConfig current;
 
@@ -28,7 +28,7 @@ public final class CmcConfig {
                 for (String s : JsonFile.strings(JsonFile.obj(o, "herders"), e.getKey())) species.add(ResourceLocation.parse(s.trim()));
                 herders.put(ResourceLocation.parse(e.getKey()), species);
             } catch (RuntimeException ex) {
-                NekoroCobblemonMineColonies.LOGGER.warn("Skipping herder {} in cobblemon_minecolonies.json: {}", e.getKey(), ex.getMessage());
+                NekoroCobblemonMineColonies.LOGGER.warn("Skipping herder {} in herders.json: {}", e.getKey(), ex.getMessage());
             }
         }
         onlyWild = JsonFile.bool(o, "only_wild", true);
@@ -43,7 +43,7 @@ public final class CmcConfig {
     }
 
     public static synchronized void load() {
-        current = new CmcConfig(JsonFile.read(FMLPaths.CONFIGDIR.get().resolve("Nekoro").resolve("cobblemon_minecolonies.json"), DEFAULTS));
+        current = new CmcConfig(JsonFile.read(FMLPaths.CONFIGDIR.get().resolve("Nekoro").resolve("CobblemonMineColonies").resolve("herders.json"), DEFAULTS));
     }
 
     private static final String DEFAULTS = """

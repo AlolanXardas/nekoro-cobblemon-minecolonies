@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import org.slf4j.Logger;
 
-/** MineColonies herders that keep, breed and butcher Pokemon (config/Nekoro/cobblemon_minecolonies.json). */
+/** MineColonies herders that keep, breed and butcher Pokemon (config/Nekoro/CobblemonMineColonies/herders.json). */
 @Mod(NekoroCobblemonMineColonies.MOD_ID)
 public final class NekoroCobblemonMineColonies {
     public static final String MOD_ID = "nekorocobblemonminecolonies";

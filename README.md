@@ -14,7 +14,7 @@ Download: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/nekoro-cmc)
 
 ## Config
 
-`config/Nekoro/cobblemon_minecolonies.json`: the species of every herder, the level of new Pokemon and the time
+`config/Nekoro/CobblemonMineColonies/herders.json`: the species of every herder, the level of new Pokemon and the time
 between breedings.
 
 ## License
